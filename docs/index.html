@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Báo cáo thực hành Điện toán đám mây Lab 01–04: Hello Cloud API, Docker, CloudSim Plus, MongoDB Atlas, Supabase Storage và Bảo mật ứng dụng đám mây.">
-  <title>Cloud Computing Lab 01–04 | Trần Nguyễn Quốc Thông</title>
+  <meta name="description" content="Báo cáo thực hành Điện toán đám mây Lab 01–05: Hello Cloud API, Docker, CloudSim Plus, MongoDB Atlas, Supabase Storage, Bảo mật JWT và CI/CD trên GitHub Actions, Vercel PaaS/Serverless, Azure VM IaaS.">
+  <title>Cloud Computing Lab 01–05 | Trần Nguyễn Quốc Thông</title>
   <style>
     :root {
       --blue: #1d4ed8;
@@ -74,7 +74,9 @@
     details { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 18px; border-radius: 10px; margin: 12px 0; }
     summary { font-weight: 700; cursor: pointer; }
     details p { margin: 12px 0 0; }
-    #lab2 h3, #lab3 h3, #lab4 h3 { margin-top: 24px; }
+    #lab2 h3, #lab3 h3, #lab4 h3, #lab5 h3 { margin-top: 24px; }
+    .warm-scan { width: 5.22%; min-width: 14px; background: #1d4ed8; }
+    .vm-scan { width: 1.5%; min-width: 8px; background: #15803d; }
     #lab2 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #17243b; color: #e2e8f0; border-radius: 10px; padding: 16px; }
     .method-chart { background: #f7faff; border: 1px solid #e0eafb; border-radius: 12px; margin: 16px 0; padding: 18px; }
     .method-chart p { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin: 10px 0 5px; font-weight: 650; }
@@ -108,6 +110,7 @@
         <a href="#lab2">Lab 02</a>
         <a href="#lab3">Lab 03</a>
         <a href="#lab4">Lab 04</a>
+        <a href="#lab5">Lab 05</a>
         <a href="#so-sanh">So sánh</a>
         <a href="#nist">NIST</a>
         <a href="#kiem-thu">Kiểm thử API</a>
@@ -117,13 +120,13 @@
   </header>
   <div class="wrap" id="dau-trang">
     <section class="hero">
-      <div class="eyebrow">Thực hành Điện toán đám mây · Lab 01–04</div>
+      <div class="eyebrow">Thực hành Điện toán đám mây · Lab 01–05</div>
       <h1>Cloud Computing — Notes API</h1>
-      <p class="lead">Từ Hello Cloud trên GitHub Codespaces, đóng gói ứng dụng bằng Docker và mô phỏng CloudSim Plus đến xây dựng REST API với MongoDB Atlas, Supabase Storage và gia cố bảo mật JWT.</p>
+      <p class="lead">Từ Hello Cloud trên GitHub Codespaces, đóng gói ứng dụng bằng Docker và mô phỏng CloudSim Plus đến xây dựng REST API với MongoDB Atlas, Supabase Storage, gia cố bảo mật JWT và triển khai CI/CD lên Vercel PaaS/Serverless đối chiếu với Azure VM IaaS.</p>
       <div class="meta">
         <span class="pill">Trần Nguyễn Quốc Thông</span>
         <span class="pill">MSSV: 2324802010360</span>
-        <span class="pill">05–26/11/2026</span>
+        <span class="pill">05/11–03/12/2026</span>
       </div>
     </section>
     <main>
@@ -657,9 +660,177 @@ CMD ["node", "src/server.js"]</pre>
           <li>Mã nguồn và trang báo cáo được cập nhật tại commit <code>Bai 4</code>.</li>
         </ul>
       </section>
+      <section class="card" id="lab5">
+        <div class="eyebrow">Lab 05 · CI/CD, PaaS/Serverless và IaaS · 03/12/2026</div>
+        <h2>LAB 05 – GitHub Actions CI, Vercel PaaS/Serverless và Azure VM</h2>
+        <p>Thiết lập quy trình tích hợp liên tục (CI) tự động chạy kiểm thử đơn vị với GitHub Actions, triển khai ứng dụng Express theo mô hình PaaS/Serverless trên Vercel (vùng <code>sin1</code> – Singapore), đo độ trễ khởi động lạnh (Cold Start) và đối chiếu trực tiếp với mô hình IaaS trên máy ảo Ubuntu Azure VM.</p>
+        <div class="stats">
+          <div class="stat"><strong>4/4 PASS</strong><span>Unit test &amp; GitHub Actions CI</span></div>
+          <div class="stat"><strong>1,0185 s / 0,0531 s</strong><span>Cold Start / TB 4 lần Warm (Vercel)</span></div>
+          <div class="stat"><strong>0,0053 s</strong><span>Độ trễ trung bình Azure VM (IaaS)</span></div>
+        </div>
+
+        <h3>1. Tích hợp liên tục (CI) với GitHub Actions</h3>
+        <p>Bổ sung 4 kịch bản kiểm thử tự động tại <code>test/app.test.js</code> bằng <code>supertest</code> và <code>node --test</code>, cấu hình workflow <code>.github/workflows/ci.yml</code> tự động chạy <code>npm ci</code>, <code>npm test</code> và <code>npm audit --omit=dev --audit-level=critical</code> mỗi khi đẩy mã lên nhánh <code>main</code>.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Lượt chạy CI</th><th>Commit</th><th>Mô tả thay đổi</th><th>Kết quả</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>CI #1</td><td><code>14173c4</code></td><td>Thêm bộ kiểm thử <code>test/app.test.js</code> (4 test cases) và workflow CI</td><td><strong>PASS (Xanh)</strong></td></tr>
+              <tr><td>CI #2</td><td><code>c0455f9</code></td><td>Cố tình đổi mã kỳ vọng <code>401</code> thành <code>200</code> để kiểm chứng CI bắt lỗi</td><td><strong>FAIL (Đỏ)</strong></td></tr>
+              <tr><td>CI #3</td><td><code>2280648</code></td><td>Thêm cấu hình Serverless <code>api/index.js</code> và <code>vercel.json</code></td><td><strong>FAIL (Đỏ)</strong></td></tr>
+              <tr><td>CI #4 (Mới nhất)</td><td><code>155307c</code></td><td>Khôi phục tệp kiểm thử chuẩn <code>test/app.test.js</code> (4/4 test cases đạt)</td><td><strong>PASS (Xanh)</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="subtle">Liên kết lịch sử chạy CI: <a href="https://github.com/Thongfank/notes-api-2324802010360/actions" target="_blank" rel="noopener noreferrer">github.com/Thongfank/notes-api-2324802010360/actions</a></p>
+
+        <h3>2. Triển khai PaaS/Serverless trên Vercel và kiểm thử API</h3>
+        <p>Chuyển đổi ứng dụng Express sang Serverless Function qua điểm vào <code>api/index.js</code> (giữ biến <code>ready</code> ở phạm vi toàn cục để tái sử dụng kết nối MongoDB Atlas giữa các lần gọi ấm) và định tuyến về <code>/api</code> tại vùng Singapore (<code>sin1</code>) thông qua <code>vercel.json</code>.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Endpoint / Thao tác kiểm thử trên Vercel</th><th>Kết quả thực tế</th><th>HTTP Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>GET /</code> trên trình duyệt và <code>curl</code></td><td>Trả về JSON thông tin máy chủ Serverless (<code>Linux x86_64</code>, 2 vCPU)</td><td>200 OK</td></tr>
+              <tr><td><code>POST /auth/register</code> &amp; <code>POST /auth/login</code></td><td>Đăng ký người dùng mới, cấp JWT hợp lệ (báo <code>409</code> nếu trùng email)</td><td>201 / 200 OK</td></tr>
+              <tr><td><code>GET /notes</code> không đính kèm header <code>Authorization</code></td><td>Chặn truy cập ẩn danh thành công</td><td>401 Unauthorized</td></tr>
+              <tr><td><code>GET /notes</code> và <code>POST /notes</code> kèm <code>Bearer &lt;TOKEN&gt;</code></td><td>Tạo và đọc danh sách ghi chú lưu trên MongoDB Atlas</td><td>200 / 201 Created</td></tr>
+              <tr><td><code>POST /notes/:id/attachment</code> (tải tệp <code>lab5_test.txt</code>)</td><td>Tải tệp lên Supabase Storage, trả về <code>attachmentUrl</code> công khai</td><td>200 OK</td></tr>
+              <tr><td>Tài khoản thứ 2 đọc ghi chú của tài khoản thứ 1 (<code>GET /notes/:id</code>)</td><td>Đảm bảo cách ly dữ liệu giữa các người dùng</td><td>404 Not Found</td></tr>
+              <tr><td><code>DELETE /notes/:id</code> bằng chính chủ sở hữu</td><td>Xóa ghi chú thành công</td><td>204 No Content</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tester" style="margin-top:16px">
+          <label for="vercel-url">Kiểm thử trực tiếp Serverless API trên Vercel (Hoạt động 24/7)</label>
+          <input id="vercel-url" type="url" value="https://notes-api-2324802010360.vercel.app/" readonly>
+          <div class="actions">
+            <button type="button" id="call-vercel">Gọi API Vercel (GET /)</button>
+            <span id="vercel-status" role="status" aria-live="polite" style="font-weight:700;color:#52627b">Sẵn sàng kiểm thử</span>
+          </div>
+          <pre id="vercel-output" style="white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;min-height:92px;background:#17243b;border-radius:10px;padding:18px;color:#e2e8f0;font:14px/1.65 Consolas,Monaco,monospace">Nhấn nút "Gọi API Vercel (GET /)" để kiểm tra phản hồi trực tiếp từ Vercel...</pre>
+        </div>
+
+        <h3>3. Đo độ trễ khởi động lạnh (Cold Start) và đối chiếu Azure VM (IaaS)</h3>
+        <p>Đo 5 lần liên tiếp <code>GET /</code> trên Vercel sau 15 phút không có lưu lượng truy cập, sau đó đối chiếu với container Docker <code>ghcr.io/thongfank/notes-api:1.1</code> triển khai trên máy ảo Ubuntu 24.04 LTS (<code>vm-notes-api</code>, IP <code>20.191.144.110</code>, vùng <code>Southeast Asia</code>) của Azure.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Lần đo</th><th>Vercel PaaS/Serverless (<code>sin1</code>)</th><th>Trạng thái Vercel</th><th>Azure VM IaaS (<code>Southeast Asia</code>)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Lần 1</td><td><strong>1,018453 giây</strong> (1.018,5 ms)</td><td>Cold Start (sau 15 phút nghỉ)</td><td><strong>0,003833 giây</strong> (3,83 ms)</td></tr>
+              <tr><td>Lần 2</td><td><strong>0,058850 giây</strong> (58,9 ms)</td><td>Warm Start</td><td><strong>0,003836 giây</strong> (3,84 ms)</td></tr>
+              <tr><td>Lần 3</td><td><strong>0,054153 giây</strong> (54,2 ms)</td><td>Warm Start</td><td><strong>0,003779 giây</strong> (3,78 ms)</td></tr>
+              <tr><td>Lần 4</td><td><strong>0,053181 giây</strong> (53,2 ms)</td><td>Warm Start</td><td><strong>0,005978 giây</strong> (5,98 ms)</td></tr>
+              <tr><td>Lần 5</td><td><strong>0,046294 giây</strong> (46,3 ms)</td><td>Warm Start</td><td><strong>0,008836 giây</strong> (8,84 ms)</td></tr>
+              <tr><td><strong>Trung bình lần 2–5</strong></td><td><strong>0,053120 giây</strong> (53,1 ms)</td><td>Nhanh hơn 19,2 lần so với lần 1</td><td><strong>0,005607 giây</strong> (TB cả 5 lần: 0,0053 s)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="method-chart" role="img" aria-label="Biểu đồ so sánh độ trễ: Vercel Cold Start 1,0185 giây; Vercel Warm Start trung bình 0,0531 giây; Azure VM trung bình 0,0053 giây.">
+          <p><span>Vercel – Lần gọi đầu (Cold Start)</span><span>1,0185 giây · 100%</span></p>
+          <div class="bar-track"><div class="bar full-scan"></div></div>
+          <p><span>Vercel – Trung bình 4 lần sau (Warm Start)</span><span>0,0531 giây · 5,22%</span></p>
+          <div class="bar-track"><div class="bar warm-scan"></div></div>
+          <p><span>Azure VM (IaaS) – Trung bình 5 lần gọi</span><span>0,0053 giây · 0,52%</span></p>
+          <div class="bar-track"><div class="bar vm-scan"></div></div>
+        </div>
+        <p class="note"><strong>Dọn dẹp tài nguyên Azure:</strong> Ngay sau khi hoàn tất đo độ trễ trên máy ảo <code>vm-notes-api</code>, toàn bộ Resource Group <code>rg-cloudlab-2324802010360</code> đã được xóa sạch trên Azure Portal để bảo toàn hạn mức tín dụng.</p>
+
+        <h3>4. Ma trận trách nhiệm chia sẻ giữa các mô hình dịch vụ</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Lớp</th>
+                <th>Azure VM (IaaS)</th>
+                <th>Vercel (PaaS/FaaS)</th>
+                <th>MongoDB Atlas (DBaaS)</th>
+                <th>GitHub (SaaS)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Phần cứng, mạng vật lý</td><td>NCC</td><td>NCC</td><td>NCC</td><td>NCC</td></tr>
+              <tr><td>Ảo hóa</td><td>NCC</td><td>NCC</td><td>NCC</td><td>NCC</td></tr>
+              <tr><td>Hệ điều hành, vá lỗi</td><td><strong>Nhóm</strong></td><td>NCC</td><td>NCC</td><td>NCC</td></tr>
+              <tr><td>Runtime (Node.js, MongoDB server)</td><td><strong>Nhóm</strong></td><td>NCC</td><td>NCC</td><td>NCC</td></tr>
+              <tr><td>Mã ứng dụng</td><td><strong>Nhóm</strong></td><td><strong>Nhóm</strong></td><td>NCC</td><td>NCC</td></tr>
+              <tr><td>Dữ liệu và phân quyền truy cập</td><td><strong>Nhóm</strong></td><td><strong>Nhóm</strong></td><td><strong>Nhóm</strong></td><td><strong>Nhóm</strong></td></tr>
+              <tr><td>Co giãn khi tải tăng</td><td><strong>Nhóm</strong></td><td>NCC</td><td>NCC</td><td>NCC</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5. Bảng số liệu đối chiếu thực nghiệm Vercel và Azure VM</h3>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Tiêu chí</th><th>Vercel (PaaS / Serverless)</th><th>Azure VM (IaaS)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Số bước thao tác đến khi chạy được</strong></td>
+                <td><strong>3 bước chính:</strong> (1) Tạo <code>api/index.js</code> + <code>vercel.json</code> và đẩy lên GitHub; (2) Import repository trên Vercel và nạp 4 biến môi trường; (3) Hệ thống tự động build, cấp HTTPS và đưa vào chạy.</td>
+                <td><strong>7 bước chính:</strong> (1) Đẩy Docker image lên GHCR; (2) Tạo Resource Group &amp; VM trên Azure; (3) Mở cổng tường lửa 22, 80; (4) Tải &amp; phân quyền khóa <code>.pem</code>; (5) SSH vào Ubuntu; (6) Cài Docker &amp; tạo tệp <code>app.env</code>; (7) Chạy <code>docker run -p 80:3000</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Độ trễ lần gọi đầu / trung bình 4 lần sau (giây)</strong></td>
+                <td><strong>1,0185 s / 0,0531 s</strong><br><span class="subtle">(Lần 1 Cold Start: 1,018453 s; 4 lần sau: 0,058850 s, 0,054153 s, 0,053181 s, 0,046294 s)</span></td>
+                <td><strong>0,0038 s / 0,0056 s</strong><br><span class="subtle">(Lần 1: 0,003833 s; 4 lần sau: 0,003836 s, 0,003779 s, 0,005978 s, 0,008836 s; TB 5 lần: 0,0053 s)</span></td>
+              </tr>
+              <tr>
+                <td><strong>Ai cập nhật Node.js khi có bản vá</strong></td>
+                <td><strong>Nhà cung cấp (Vercel)</strong> tự động cập nhật và vá lỗi môi trường thực thi Node.js.</td>
+                <td><strong>Nhóm phát triển</strong> tự cập nhật base image trong <code>Dockerfile</code>, build lại image mới và khởi động lại container trên VM.</td>
+              </tr>
+              <tr>
+                <td><strong>Chi phí trong tháng</strong></td>
+                <td><strong>$0/tháng</strong> (Gói Hobby miễn phí: 100 GB băng thông, 100.000 lượt gọi Function/tháng; trả phí theo mức dùng thực tế).</td>
+                <td><strong>~$7,59/tháng</strong> (gói chuẩn <code>Standard_B1s</code> chạy cố định 24/7) hoặc <strong>$289,81/tháng</strong> ($0,3970/giờ với <code>Standard_FX2mds_v2</code>; thực tế tốn &lt;$0,15 do đã xóa VM sau ~20 phút).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>6. Câu hỏi phản biện</h3>
+        <details open>
+          <summary>Câu 1. Một cửa hàng nhỏ ở Thủ Dầu Một có lượng truy cập thấp, dồn vào giờ trưa và tối. Đề xuất mô hình dịch vụ cho họ và lập luận bằng số liệu khởi động lạnh, chi phí, công vận hành.</summary>
+          <p><strong>Đề xuất:</strong> Nên sử dụng mô hình <strong>PaaS / FaaS (Serverless)</strong> như Vercel kết hợp cơ sở dữ liệu <strong>DBaaS</strong> (MongoDB Atlas gói M0 miễn phí).<br>
+          <strong>Về chi phí:</strong> Lưu lượng truy cập thấp và chỉ tập trung vào hai khung giờ trưa và tối, thời gian còn lại trong ngày hầu như nhàn rỗi. Serverless tự động thu về 0 (scale-to-zero) khi không có khách, giúp chi phí hằng tháng là <strong>$0/tháng</strong> (nằm gọn trong gói miễn phí Vercel Hobby), trong khi thuê IaaS (Azure VM) phải trả phí cố định 24/7 tối thiểu <strong>~$7,59/tháng</strong> ngay cả lúc cửa hàng đóng cửa.<br>
+          <strong>Về khởi động lạnh:</strong> Chỉ duy nhất lượt truy cập đầu tiên mở đầu ca trưa hoặc ca tối chịu độ trễ khởi động lạnh khoảng <strong>1,018 giây</strong> — hoàn toàn chấp nhận được đối với ứng dụng bán hàng nhỏ. Từ yêu cầu thứ hai trở đi trong suốt khung giờ cao điểm, hàm đã ấm và phản hồi trung bình chỉ <strong>0,053 giây</strong> (~53,1 ms).<br>
+          <strong>Về công vận hành:</strong> Cửa hàng nhỏ không có nhân viên IT chuyên trách; Vercel tự động hóa hoàn toàn việc triển khai từ GitHub (chỉ 3 bước), tự cấp HTTPS, tự vá lỗi Node.js và tự mở rộng khi khách tăng đột biến mà chủ cửa hàng không cần bảo trì máy chủ.</p>
+        </details>
+        <details open>
+          <summary>Câu 2. Vì sao api/index.js phải giữ biến ready bên ngoài hàm xử lý? Điều gì xảy ra với số kết nối tới Atlas (giới hạn 500 ở gói miễn phí) nếu mỗi yêu cầu mở một kết nối mới?</summary>
+          <p>Trong môi trường Serverless, nền tảng giữ container ở trạng thái ấm (warm execution context) trong một khoảng thời gian sau khi xử lý xong request để tái sử dụng cho các request kế tiếp. Biến <code>let ready;</code> khai báo bên ngoài hàm handler được lưu trong bộ nhớ toàn cục của container đó; nhờ biểu thức <code>ready ??= connectDB(...)</code>, kết nối tới MongoDB Atlas chỉ khởi tạo một lần duy nhất lúc Cold Start và được tái sử dụng cho mọi request ấm sau đó.<br>
+          Nếu đặt <code>connectDB()</code> bên trong hàm handler, mỗi yêu cầu HTTP sẽ mở một kết nối mới tới Atlas mà không tái sử dụng connection pool. Khi lưu lượng truy cập tăng hoặc nhiều Serverless Function chạy song song, tổng số kết nối mở sẽ nhanh chóng chạm và vượt ngưỡng <strong>500 kết nối đồng thời</strong> của gói Atlas M0 miễn phí, khiến cơ sở dữ liệu từ chối kết nối mới (lỗi <code>MongoServerSelectionError</code> / <code>Too many connections</code>) và làm API trả về lỗi <code>500</code>.</p>
+        </details>
+        <details open>
+          <summary>Câu 3. GitHub vừa là SaaS (bạn dùng giao diện web), vừa cung cấp Actions và Codespaces. Ranh giới giữa các mô hình dịch vụ có luôn rõ ràng không? Cho ví dụ.</summary>
+          <p>Ranh giới giữa các mô hình dịch vụ đám mây (IaaS, PaaS, FaaS, SaaS) trong thực tế <strong>không tách biệt tuyệt đối</strong> mà thường giao thoa trên cùng một nền tảng:<br>
+          • <strong>SaaS:</strong> Giao diện web <code>github.com</code> dùng để quản lý repository, Pull Request, Issues — người dùng sử dụng phần mềm hoàn chỉnh qua trình duyệt.<br>
+          • <strong>FaaS / CI-as-a-Service:</strong> <strong>GitHub Actions</strong> tự động cấp phát runner ngắn hạn theo sự kiện <code>push</code>, chạy kiểm thử <code>npm test</code> và giải phóng tài nguyên ngay sau khi hoàn tất.<br>
+          • <strong>IaaS / Cloud Dev Environment:</strong> <strong>GitHub Codespaces</strong> cung cấp máy ảo Linux chạy container Docker (<code>.devcontainer</code>) có quyền <code>sudo</code>, cho phép tự đóng gói image (<code>docker build</code>) và thao tác trực tiếp qua terminal như một máy chủ ảo hóa đám mây.</p>
+        </details>
+
+        <h3>7. Điểm kiểm tra và sản phẩm nộp</h3>
+        <ul class="checks">
+          <li><strong>[Đạt]</strong> Tab Actions có ít nhất một lần chạy đỏ (<code>CI #2</code>, <code>CI #3</code>) và lần chạy xanh mới nhất (<code>CI #4</code>).</li>
+          <li><strong>[Đạt]</strong> API trên Vercel đăng ký, đăng nhập, CRUD ghi chú, cách ly người dùng (<code>404</code>) và tải tệp lên Supabase Storage thành công.</li>
+          <li><strong>[Đạt]</strong> Ghi nhận đầy đủ 5 giá trị đo độ trễ khởi động lạnh trên Vercel (<code>1,018453 s</code> và 4 lần ấm trung bình <code>0,053120 s</code>).</li>
+          <li><strong>[Đạt]</strong> (Tùy chọn) Đã triển khai và đo đối chiếu trên Azure VM (<code>0,0053 s</code>), sau đó xóa sạch Resource Group <code>rg-cloudlab-2324802010360</code>.</li>
+          <li><strong>Sản phẩm nộp:</strong> <a href="https://notes-api-2324802010360.vercel.app" target="_blank" rel="noopener noreferrer">https://notes-api-2324802010360.vercel.app</a> · <a href="https://github.com/Thongfank/notes-api-2324802010360/actions" target="_blank" rel="noopener noreferrer">Tab GitHub Actions</a> · Báo cáo Word (<code>.docx</code>) đầy đủ minh chứng và hai bảng Phần D.</li>
+        </ul>
+      </section>
     </main>
   </div>
-  <footer>Thực hành Điện toán đám mây · Lab 01–04 · Trần Nguyễn Quốc Thông · MSSV 2324802010360</footer>
+  <footer>Thực hành Điện toán đám mây · Lab 01–05 · Trần Nguyễn Quốc Thông · MSSV 2324802010360</footer>
   <script>
     (() => {
       'use strict';
@@ -721,6 +892,34 @@ CMD ["node", "src/server.js"]</pre>
           button.disabled = false;
         }
       });
+
+      const vercelBtn = document.getElementById('call-vercel');
+      const vercelStatus = document.getElementById('vercel-status');
+      const vercelOutput = document.getElementById('vercel-output');
+      if (vercelBtn) {
+        vercelBtn.addEventListener('click', async () => {
+          const target = 'https://notes-api-2324802010360.vercel.app/';
+          vercelBtn.disabled = true;
+          vercelStatus.textContent = 'Đang gửi yêu cầu tới Vercel...';
+          vercelStatus.style.color = 'var(--blue)';
+          vercelOutput.textContent = 'Đang yêu cầu GET ' + target + ' ...';
+          const t0 = performance.now();
+          try {
+            const res = await fetch(target, { method: 'GET', mode: 'cors', cache: 'no-store' });
+            const data = await res.json();
+            const ms = (performance.now() - t0).toFixed(1);
+            vercelStatus.textContent = `Kết nối thành công · HTTP ${res.status} (${ms} ms)`;
+            vercelStatus.style.color = 'var(--green)';
+            vercelOutput.textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            vercelStatus.textContent = 'Lỗi kết nối';
+            vercelStatus.style.color = 'var(--red)';
+            vercelOutput.textContent = 'Không thể kết nối: ' + err.message;
+          } finally {
+            vercelBtn.disabled = false;
+          }
+        });
+      }
     })();
   </script>
 </body>
