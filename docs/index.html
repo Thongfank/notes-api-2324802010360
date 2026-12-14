@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Báo cáo thực hành Điện toán đám mây Lab 01–05: Hello Cloud API, Docker, CloudSim Plus, MongoDB Atlas, Supabase Storage, Bảo mật JWT và CI/CD trên GitHub Actions, Vercel PaaS/Serverless, Azure VM IaaS.">
-  <title>Cloud Computing Lab 01–05 | Trần Nguyễn Quốc Thông</title>
+  <meta name="description" content="Báo cáo thực hành Điện toán đám mây Lab 01–06: Hello Cloud API, Docker, CloudSim Plus, MongoDB Atlas, Supabase Storage, Bảo mật JWT, CI/CD Vercel/Azure VM, Prometheus, Grafana, k6 và UptimeRobot.">
+  <title>Cloud Computing Lab 01–06 | Trần Nguyễn Quốc Thông</title>
   <style>
     :root {
       --blue: #1d4ed8;
@@ -74,9 +74,11 @@
     details { background: #f8fafc; border: 1px solid #e2e8f0; padding: 14px 18px; border-radius: 10px; margin: 12px 0; }
     summary { font-weight: 700; cursor: pointer; }
     details p { margin: 12px 0 0; }
-    #lab2 h3, #lab3 h3, #lab4 h3, #lab5 h3 { margin-top: 24px; }
+    #lab2 h3, #lab3 h3, #lab4 h3, #lab5 h3, #lab6 h3 { margin-top: 24px; }
     .warm-scan { width: 5.22%; min-width: 14px; background: #1d4ed8; }
     .vm-scan { width: 1.5%; min-width: 8px; background: #15803d; }
+    .k6-compose-bar { width: 13.86%; min-width: 14px; background: #15803d; }
+    .k6-vercel-bar { width: 100%; background: #1d4ed8; }
     #lab2 pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #17243b; color: #e2e8f0; border-radius: 10px; padding: 16px; }
     .method-chart { background: #f7faff; border: 1px solid #e0eafb; border-radius: 12px; margin: 16px 0; padding: 18px; }
     .method-chart p { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; margin: 10px 0 5px; font-weight: 650; }
@@ -111,6 +113,7 @@
         <a href="#lab3">Lab 03</a>
         <a href="#lab4">Lab 04</a>
         <a href="#lab5">Lab 05</a>
+        <a href="#lab6">Lab 06</a>
         <a href="#so-sanh">So sánh</a>
         <a href="#nist">NIST</a>
         <a href="#kiem-thu">Kiểm thử API</a>
@@ -120,13 +123,13 @@
   </header>
   <div class="wrap" id="dau-trang">
     <section class="hero">
-      <div class="eyebrow">Thực hành Điện toán đám mây · Lab 01–05</div>
+      <div class="eyebrow">Thực hành Điện toán đám mây · Lab 01–06</div>
       <h1>Cloud Computing — Notes API</h1>
-      <p class="lead">Từ Hello Cloud trên GitHub Codespaces, đóng gói ứng dụng bằng Docker và mô phỏng CloudSim Plus đến xây dựng REST API với MongoDB Atlas, Supabase Storage, gia cố bảo mật JWT và triển khai CI/CD lên Vercel PaaS/Serverless đối chiếu với Azure VM IaaS.</p>
+      <p class="lead">Từ Hello Cloud trên GitHub Codespaces, đóng gói ứng dụng bằng Docker và mô phỏng CloudSim Plus đến xây dựng REST API với MongoDB Atlas, Supabase Storage, gia cố bảo mật JWT, triển khai CI/CD lên Vercel PaaS/Serverless và giám sát chất lượng dịch vụ với Prometheus, Grafana, k6 và UptimeRobot.</p>
       <div class="meta">
         <span class="pill">Trần Nguyễn Quốc Thông</span>
         <span class="pill">MSSV: 2324802010360</span>
-        <span class="pill">05/11–03/12/2026</span>
+        <span class="pill">05/11–14/12/2026</span>
       </div>
     </section>
     <main>
@@ -681,7 +684,7 @@ CMD ["node", "src/server.js"]</pre>
               <tr><td>CI #1</td><td><code>14173c4</code></td><td>Thêm bộ kiểm thử <code>test/app.test.js</code> (4 test cases) và workflow CI</td><td><strong>PASS (Xanh)</strong></td></tr>
               <tr><td>CI #2</td><td><code>c0455f9</code></td><td>Cố tình đổi mã kỳ vọng <code>401</code> thành <code>200</code> để kiểm chứng CI bắt lỗi</td><td><strong>FAIL (Đỏ)</strong></td></tr>
               <tr><td>CI #3</td><td><code>2280648</code></td><td>Thêm cấu hình Serverless <code>api/index.js</code> và <code>vercel.json</code></td><td><strong>FAIL (Đỏ)</strong></td></tr>
-              <tr><td>CI #4 (Mới nhất)</td><td><code>155307c</code></td><td>Khôi phục tệp kiểm thử chuẩn <code>test/app.test.js</code> (4/4 test cases đạt)</td><td><strong>PASS (Xanh)</strong></td></tr>
+              <tr><td>CI #4</td><td><code>155307c</code></td><td>Khôi phục tệp kiểm thử chuẩn <code>test/app.test.js</code> (4/4 test cases đạt)</td><td><strong>PASS (Xanh)</strong></td></tr>
             </tbody>
           </table>
         </div>
@@ -828,9 +831,113 @@ CMD ["node", "src/server.js"]</pre>
           <li><strong>Sản phẩm nộp:</strong> <a href="https://notes-api-2324802010360.vercel.app" target="_blank" rel="noopener noreferrer">https://notes-api-2324802010360.vercel.app</a> · <a href="https://github.com/Thongfank/notes-api-2324802010360/actions" target="_blank" rel="noopener noreferrer">Tab GitHub Actions</a> · Báo cáo Word (<code>.docx</code>) đầy đủ minh chứng và hai bảng Phần D.</li>
         </ul>
       </section>
+      <section class="card" id="lab6">
+        <div class="eyebrow">Lab 06 · Giám sát, chịu lỗi và Đảm bảo chất lượng dịch vụ · 14/12/2026</div>
+        <h2>LAB 06 – Health Check, Prometheus, Grafana, k6 và UptimeRobot</h2>
+        <p>Bổ sung khả năng quan sát (Observability) và chịu lỗi cho <code>Notes API</code>: cơ chế thử lại kết nối MongoDB theo cấp số nhân (Exponential Backoff), điểm kiểm tra sức khỏe <code>GET /health</code> phản ánh đúng trạng thái cơ sở dữ liệu, thu thập số đo qua Prometheus/Grafana, kiểm thử tải bằng <code>k6</code> và giám sát bên ngoài kết hợp diễn tập sự cố thực tế với UptimeRobot.</p>
+        <div class="stats">
+          <div class="stat"><strong>7,22 ms / 52,08 ms</strong><span>Độ trễ p95 k6 (Compose / Vercel)</span></div>
+          <div class="stat"><strong>0,00% lỗi</strong><span>556 req Compose · 542 req Vercel</span></div>
+          <div class="stat"><strong>3m 00s / 5m 04s</strong><span>MTTD / MTTR sự cố mất kết nối DB</span></div>
+        </div>
+
+        <h3>1. Health Check, Retry và Suy giảm có kiểm soát (Graceful Degradation)</h3>
+        <p>Cập nhật <code>src/db.js</code> với cơ chế thử lại tối đa 5 lần theo thời gian chờ tăng dần (<code>1 s → 2 s → 4 s → 8 s</code>), thiết lập route <code>GET /health</code> trong <code>src/app.js</code> trả về <code>200 OK</code> khi kết nối MongoDB hoạt động và <code>503 Service Unavailable</code> khi mất kết nối, đồng thời điều chỉnh <code>api/index.js</code> thử kết nối 1 lần trên Serverless để tránh sập toàn bộ hàm.</p>
+
+        <div class="tester" style="margin-top:16px">
+          <label for="health-url">Kiểm thử trực tiếp Health Check Endpoint trên Vercel</label>
+          <input id="health-url" type="url" value="https://notes-api-2324802010360.vercel.app/health" readonly>
+          <div class="actions">
+            <button type="button" id="call-health">Kiểm tra /health (GET /health)</button>
+            <span id="health-status" role="status" aria-live="polite" style="font-weight:700;color:#52627b">Sẵn sàng kiểm tra sức khỏe</span>
+          </div>
+          <pre id="health-output" style="white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:auto;min-height:92px;background:#17243b;border-radius:10px;padding:18px;color:#e2e8f0;font:14px/1.65 Consolas,Monaco,monospace">Nhấn nút "Kiểm tra /health (GET /health)" để xem trạng thái kết nối MongoDB Atlas...</pre>
+        </div>
+
+        <h3>2. Giám sát số đo với Prometheus và Grafana</h3>
+        <p>Thu thập số đo <code>http_request_duration_seconds</code> và <code>process_resident_memory_bytes</code> qua <code>prom-client</code>, triển khai cùng Prometheus (cổng <code>9090</code>, chu kỳ quét <code>5s</code>) và Grafana (cổng <code>3001</code>) bằng <code>docker-compose.yml</code>.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Panel Grafana</th><th>Truy vấn PromQL</th><th>Giá trị ghi nhận khi chạy tải</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Lưu lượng theo route (req/s)</strong></td><td><code>sum(rate(http_request_duration_seconds_count[1m])) by (route)</code></td><td>Đạt đỉnh ~<code>9,0 req/s</code> tại route <code>/notes/</code></td></tr>
+              <tr><td><strong>Độ trễ p95 (giây)</strong></td><td><code>histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[1m])) by (le))</code></td><td>Ổn định ở mức <code>~0,0475 s</code> (47,5 ms)</td></tr>
+              <tr><td><strong>Tỉ lệ lỗi 5xx</strong></td><td><code>sum(rate(http_request_duration_seconds_count{status=~"5.."}[1m])) / sum(rate(http_request_duration_seconds_count[1m]))</code></td><td><code>0%</code> (<code>No data</code> do không phát sinh lỗi 5xx)</td></tr>
+              <tr><td><strong>Bộ nhớ tiến trình (byte)</strong></td><td><code>process_resident_memory_bytes</code></td><td>Ổn định quanh <code>112,9 MB</code> (~113.000.000 bytes)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Kết quả kiểm thử tải với k6 (10 VUs · 70 giây)</h3>
+        <p>Chạy kịch bản <code>monitoring/load.js</code> (20s tăng tải lên 10 VUs, 40s giữ tải 10 VUs, 10s giảm về 0 VUs) trên cả hai môi trường Compose cục bộ và Vercel Serverless:</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Thông số k6</th><th>Compose (Codespaces <code>localhost:3000</code>)</th><th>Vercel (<code>notes-api-2324802010360.vercel.app</code>)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Tổng số yêu cầu (<code>http_reqs</code>)</strong></td><td>556 yêu cầu (<code>7,89 req/s</code>)</td><td>542 yêu cầu (<code>7,63 req/s</code>)</td></tr>
+              <tr><td><strong>Kiểm tra <code>status 200</code></strong></td><td><strong>100,00%</strong> (556/556 đạt)</td><td><strong>100,00%</strong> (542/542 đạt)</td></tr>
+              <tr><td><strong>Độ trễ trung bình (<code>avg</code>)</strong></td><td>5,05 ms (min 3,72 ms · max 17,76 ms)</td><td>34,21 ms (min 14,87 ms · max 379,17 ms)</td></tr>
+              <tr><td><strong>Độ trễ phân vị 95 (<code>p(95)</code>)</strong></td><td><strong>7,22 ms</strong> (Đạt SLO <code>&lt; 800 ms</code>)</td><td><strong>52,08 ms</strong> (Đạt SLO <code>&lt; 800 ms</code>)</td></tr>
+              <tr><td><strong>Tỉ lệ lỗi (<code>http_req_failed</code>)</strong></td><td><strong>0,00%</strong> (Đạt SLO <code>&lt; 1%</code>)</td><td><strong>0,00%</strong> (Đạt SLO <code>&lt; 1%</code>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="method-chart" role="img" aria-label="Biểu đồ so sánh độ trễ p95 k6: Docker Compose 7,22 ms; Vercel Serverless 52,08 ms (ngưỡng SLO 800 ms).">
+          <p><span>Docker Compose (Codespaces) – Độ trễ p95</span><span>7,22 ms · Đạt SLO (&lt; 800 ms)</span></p>
+          <div class="bar-track"><div class="bar k6-compose-bar"></div></div>
+          <p><span>Vercel (PaaS/Serverless) – Độ trễ p95</span><span>52,08 ms · Đạt SLO (&lt; 800 ms)</span></p>
+          <div class="bar-track"><div class="bar k6-vercel-bar"></div></div>
+        </div>
+
+        <h3>4. Diễn tập sự cố và Báo cáo SLO</h3>
+        <p><strong>Sự cố 1 (Cục bộ):</strong> Dừng container <code>api</code> lúc <code>15:12:10</code> (<code>docker compose stop api</code>) → Prometheus chuyển target sang <code>DOWN</code> với lỗi <code>lookup api on 127.0.0.11:53: no such host</code>; khởi động lại lúc <code>15:13:00</code>.<br>
+        <strong>Sự cố 2 (Trên đám mây – MongoDB Atlas):</strong> Xóa quy tắc <code>0.0.0.0/0</code> lúc <strong>$T_0$ = 15:14:00</strong> → <code>/health</code> trên Vercel chuyển sang <code>HTTP/2 503</code> (<code>{"status":"degraded","db":"down"}</code>) lúc <code>15:15:05</code> → UptimeRobot gửi email cảnh báo <em>Monitor is DOWN</em> lúc <strong>$T_1$ = 15:17:00</strong> → Thêm lại <code>0.0.0.0/0</code> và xác nhận <code>/health</code> trở về <code>HTTP/2 200</code> lúc <strong>$T_2$ = 15:19:04</strong>.</p>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr><th>Chỉ tiêu</th><th>Mục tiêu</th><th>Compose (Codespace)</th><th>Vercel</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Độ trễ p95 (<code>k6</code>)</strong></td><td><code>&lt; 800 ms</code></td><td><strong>7,22 ms</strong> (Đạt)</td><td><strong>52,08 ms</strong> (Đạt)</td></tr>
+              <tr><td><strong>Tỉ lệ lỗi (<code>k6</code>)</strong></td><td><code>&lt; 1%</code></td><td><strong>0,00%</strong> (Đạt)</td><td><strong>0,00%</strong> (Đạt)</td></tr>
+              <tr><td><strong>Uptime 24 giờ (UptimeRobot)</strong></td><td><code>≥ 99%</code></td><td>—</td><td><strong>100,00%</strong> trước diễn tập (<code>77,45%</code> tính cả thời gian ngắt diễn tập chủ động)</td></tr>
+              <tr><td><strong>MTTD sự cố 2 ($T_1 - T_0$)</strong></td><td><code>≤ 10 phút</code></td><td>—</td><td><strong>3 phút 00 giây</strong> (Đạt)</td></tr>
+              <tr><td><strong>MTTR sự cố 2 ($T_2 - T_0$)</strong></td><td><code>≤ 15 phút</code></td><td>—</td><td><strong>5 phút 04 giây</strong> (Đạt)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="subtle">Trang trạng thái công khai (Public Status Page): <a href="https://stats.uptimerobot.com/1oATlvAfSW" target="_blank" rel="noopener noreferrer">https://stats.uptimerobot.com/1oATlvAfSW</a></p>
+
+        <h3>5. Câu hỏi phản biện</h3>
+        <details open>
+          <summary>Câu 1. Chu kỳ 5 phút của UptimeRobot miễn phí đặt giới hạn dưới nào cho MTTD? Muốn phát hiện trong 1 phút thì phải trả giá gì?</summary>
+          <p>Với chu kỳ kiểm tra $T_{\text{poll}} = 5\text{ phút}$, công cụ giám sát bên ngoài không thể phát hiện sự cố ngay lập tức nếu sự cố xảy ra ngay sau một lần kiểm tra vừa hoàn tất. Thời gian phát hiện sự cố ($\text{MTTD}$) nằm trong khoảng từ <strong>$0$ đến $5\text{ phút}$</strong>, với giá trị kỳ vọng trung bình là <strong>$2,5\text{ phút}$</strong> ($T_{\text{poll}}/2$) và tối đa <strong>$5\text{ phút}$</strong> (chưa tính độ trễ xác nhận lại từ probe thứ hai và gửi email). Để phát hiện trong $\le 1\text{ phút}$, phải trả giá: (1) <strong>chi phí nâng cấp gói trả phí</strong> hỗ trợ chu kỳ 60s/30s; (2) <strong>tăng gấp 5 lần tần suất kiểm tra</strong> ($1.440\text{ lượt/ngày}$ thay vì $288\text{ lượt/ngày}$), tiêu tốn nhiều quota Serverless Function và lượt kết nối DB; (3) <strong>tăng nguy cơ cảnh báo giả (false positives)</strong> khi mạng chập chờn thoáng qua.</p>
+        </details>
+        <details open>
+          <summary>Câu 2. Vì sao `/health` chỉ kiểm tra MongoDB mà không gọi Supabase? Nếu kiểm tra mọi phụ thuộc thì có rủi ro gì?</summary>
+          <p>MongoDB Atlas là <strong>phụ thuộc cốt lõi (critical dependency)</strong> — nếu mất MongoDB, toàn bộ chức năng xác thực và quản lý ghi chú đều ngừng hoạt động; trong khi Supabase Storage chỉ là <strong>phụ thuộc phụ</strong> cho tính năng đính kèm tệp, và gọi API ngoài tới Supabase trong mỗi lần `/health` sẽ làm tăng độ trễ cũng như tiêu tốn quota. Nếu kiểm tra mọi phụ thuộc trong `/health`, sẽ gặp rủi ro <strong>sập dây chuyền (Cascading Health Failure)</strong>: chỉ cần một phụ thuộc phụ (như Supabase) bảo trì hoặc phản hồi chậm, `/health` trả về `503` sẽ khiến bộ cân bằng tải ngắt lưu lượng hoặc khởi động lại container không cần thiết dù các tính năng cốt lõi vẫn hoạt động bình thường.</p>
+        </details>
+        <details open>
+          <summary>Câu 3. Thử lại có lùi thời gian giúp gì khi Atlas chập chờn, và gây hại gì khi hàng nghìn phiên bản cùng thử lại một lúc? Đề xuất cải tiến.</summary>
+          <p>Khi MongoDB Atlas chập chờn ngắn hạn (như bầu chọn Primary mới trong Replica Set), Exponential Backoff ($1\text{ s} \rightarrow 2\text{ s} \rightarrow 4\text{ s} \rightarrow 8\text{ s}$) giúp giãn nhịp gửi yêu cầu, cho cụm cơ sở dữ liệu có thời gian phục hồi thay vì bị dồn tải liên tục. Tuy nhiên, nếu hàng nghìn phiên bản cùng gặp lỗi đồng thời, công thức cố định `500 * 2 ** attempt` sẽ khiến tất cả đồng loạt thức dậy và bắn yêu cầu vào cùng một thời điểm, tạo ra hiệu ứng <strong>bão thử lại đồng pha (Thundering Herd / Retry Storm)</strong> đánh sập cụm Atlas vừa khôi phục. <strong>Cải tiến:</strong> thêm độ trễ ngẫu nhiên (<strong>Full Jitter</strong>: $\text{wait} = \text{random}(0, 500 \times 2^{\text{attempt}})$) để phân tán đều các lần thử lại theo thời gian, kết hợp mẫu <strong>Ngắt mạch (Circuit Breaker)</strong>.</p>
+        </details>
+
+        <h3>6. Điểm kiểm tra và sản phẩm nộp</h3>
+        <ul class="checks">
+          <li><strong>[Đạt]</strong> <code>/health</code> trả về <code>200 OK</code> khi bình thường và <code>503 Service Unavailable</code> khi mất kết nối MongoDB Atlas.</li>
+          <li><strong>[Đạt]</strong> Dashboard Grafana hiển thị đầy đủ 4 panel với dữ liệu thực tế từ đợt kiểm thử tải <code>k6</code>.</li>
+          <li><strong>[Đạt]</strong> <code>k6</code> đạt ngưỡng SLO trên cả Docker Compose (<code>p95 = 7,22 ms</code>) và Vercel (<code>p95 = 52,08 ms</code>) với tỉ lệ lỗi <code>0,00%</code>.</li>
+          <li><strong>[Đạt]</strong> Có email cảnh báo từ UptimeRobot (<code>MTTD = 3 phút</code>, <code>MTTR = 5 phút 04 giây</code>) và Public Status Page hoạt động.</li>
+          <li><strong>Sản phẩm nộp:</strong> <a href="https://stats.uptimerobot.com/1oATlvAfSW" target="_blank" rel="noopener noreferrer">Public Status Page</a> · <a href="https://notes-api-2324802010360.vercel.app/health" target="_blank" rel="noopener noreferrer">Endpoint /health</a> · Báo cáo Word (<code>.docx</code>) đầy đủ minh chứng và bảng SLO.</li>
+        </ul>
+      </section>
     </main>
   </div>
-  <footer>Thực hành Điện toán đám mây · Lab 01–05 · Trần Nguyễn Quốc Thông · MSSV 2324802010360</footer>
+  <footer>Thực hành Điện toán đám mây · Lab 01–06 · Trần Nguyễn Quốc Thông · MSSV 2324802010360</footer>
   <script>
     (() => {
       'use strict';
@@ -917,6 +1024,36 @@ CMD ["node", "src/server.js"]</pre>
             vercelOutput.textContent = 'Không thể kết nối: ' + err.message;
           } finally {
             vercelBtn.disabled = false;
+          }
+        });
+      }
+
+      const healthBtn = document.getElementById('call-health');
+      const healthStatus = document.getElementById('health-status');
+      const healthOutput = document.getElementById('health-output');
+      if (healthBtn) {
+        healthBtn.addEventListener('click', async () => {
+          const target = 'https://notes-api-2324802010360.vercel.app/health';
+          healthBtn.disabled = true;
+          healthStatus.textContent = 'Đang kiểm tra /health...';
+          healthStatus.style.color = 'var(--blue)';
+          healthOutput.textContent = 'Đang yêu cầu GET ' + target + ' ...';
+          const t0 = performance.now();
+          try {
+            const res = await fetch(target, { method: 'GET', mode: 'cors', cache: 'no-store' });
+            const data = await res.json();
+            const ms = (performance.now() - t0).toFixed(1);
+            healthStatus.textContent = res.ok
+              ? `Hệ thống khỏe mạnh · HTTP ${res.status} (${ms} ms)`
+              : `Cảnh báo suy giảm · HTTP ${res.status} (${ms} ms)`;
+            healthStatus.style.color = res.ok ? 'var(--green)' : 'var(--red)';
+            healthOutput.textContent = JSON.stringify(data, null, 2);
+          } catch (err) {
+            healthStatus.textContent = 'Lỗi kết nối';
+            healthStatus.style.color = 'var(--red)';
+            healthOutput.textContent = 'Không thể kết nối: ' + err.message;
+          } finally {
+            healthBtn.disabled = false;
           }
         });
       }
